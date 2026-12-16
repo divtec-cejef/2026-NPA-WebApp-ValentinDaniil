@@ -1,6 +1,4 @@
 <template>
-  <v-container>
-    <h1>Bienvenue</h1>
-    <p>L'application est en cours de construction.</p>
-  </v-container>
+  <h1 class="text-primary">Cyberpunk: Edgerunners</h1>
+  <p>L'encyclopédie interactive de la série : personnages, armes et cyberware.</p>
 </template>
