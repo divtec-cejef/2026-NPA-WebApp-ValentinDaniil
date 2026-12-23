@@ -3,7 +3,6 @@ import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { auth, hasRole, logout, ROLES } from '@/stores/auth'
 
-const isDev = import.meta.env.DEV
 const router = useRouter()
 
 function handleLogout () {
@@ -30,10 +29,10 @@ const links = computed(() => [
         <router-link class="text-primary text-decoration-none" to="/">EDGERUNNERS</router-link>
       </v-app-bar-title>
       <v-btn v-for="link in links" :key="link.to" :to="link.to">{{ link.title }}</v-btn>
-      <v-btn v-if="hasRole('utilisateur')" @click="handleLogout">Déconnexion</v-btn>
-      <!-- Développement uniquement : tester les droits sans authentification -->
+      <v-btn v-if="auth.user" @click="handleLogout">Déconnexion</v-btn>
+      <!-- Admin uniquement : simuler un rôle pour tester les droits -->
       <v-select
-          v-if="isDev"
+          v-if="auth.user?.role === 'admin'"
           v-model="auth.role"
           class="mx-2"
           density="compact"
