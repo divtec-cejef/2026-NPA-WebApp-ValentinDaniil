@@ -1,8 +1,14 @@
 <script setup>
 import { computed } from 'vue'
-import { auth, hasRole, ROLES } from '@/stores/auth'
+import { useRouter } from 'vue-router'
+import { auth, hasRole, logout, ROLES } from '@/stores/auth'
 
-const isDev = import.meta.env.DEV
+const router = useRouter()
+
+function handleLogout () {
+  logout()
+  router.push('/')
+}
 
 const links = computed(() => [
   { title: 'Personnages', to: '/personnages' },
@@ -10,8 +16,8 @@ const links = computed(() => [
   { title: 'Cyberware', to: '/cyberware' },
   { title: 'Galerie OC', to: '/oc' },
   ...(hasRole('utilisateur')
-    ? [{ title: 'Mes OC', to: '/mes-oc' }, { title: 'Profil', to: '/profil' }]
-    : [{ title: 'Connexion', to: '/connexion' }]),
+      ? [{ title: 'Mes OC', to: '/mes-oc' }, { title: 'Profil', to: '/profil' }]
+      : [{ title: 'Connexion', to: '/connexion' }]),
   ...(hasRole('admin') ? [{ title: 'Admin', to: '/admin' }] : []),
 ])
 </script>
@@ -23,15 +29,16 @@ const links = computed(() => [
         <router-link class="text-primary text-decoration-none" to="/">EDGERUNNERS</router-link>
       </v-app-bar-title>
       <v-btn v-for="link in links" :key="link.to" :to="link.to">{{ link.title }}</v-btn>
-      <!-- Développement uniquement : tester les droits sans authentification -->
+      <v-btn v-if="auth.user" @click="handleLogout">Déconnexion</v-btn>
+      <!-- Admin uniquement : simuler un rôle pour tester les droits -->
       <v-select
-        v-if="isDev"
-        v-model="auth.role"
-        class="mx-2"
-        density="compact"
-        hide-details
-        :items="ROLES"
-        max-width="170"
+          v-if="auth.user?.role === 'admin'"
+          v-model="auth.role"
+          class="mx-2"
+          density="compact"
+          hide-details
+          :items="ROLES"
+          max-width="170"
       />
     </v-app-bar>
     <v-main>
